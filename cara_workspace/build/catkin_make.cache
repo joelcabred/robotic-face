@@ -1,0 +1,2 @@
+face_detector
+-DCATKIN_DEVEL_PREFIX=/home/joel/fing/cara/cara_workspace/devel -DCMAKE_INSTALL_PREFIX=/home/joel/fing/cara/cara_workspace/install -G Unix Makefiles
