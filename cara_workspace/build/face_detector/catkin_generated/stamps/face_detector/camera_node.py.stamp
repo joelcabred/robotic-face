@@ -24,7 +24,7 @@ if __name__ == '__main__':
     while not rospy.is_shutdown():
         ret, frame = cap.read()
         if ret:
-            imagen = bridge.cv2_to_compressed_imgmsg(frame,encoding='passthrough')
+            imagen = bridge.cv2_to_imgmsg(frame,encoding='passthrough')
             pub.publish(imagen)
         rospy.sleep(0.1)
     cap.release()

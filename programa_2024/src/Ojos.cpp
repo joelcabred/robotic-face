@@ -6,6 +6,8 @@ Ojos::Ojos(Motor ir_izq, Motor ir_der, Motor par_izq, Motor par_der)
     iris_der = ir_der;
     parpado_izq = par_izq;
     parpado_der = par_der;
+
+    cant_motores = 4;
 }
 
 Motor& Ojos::getIris_izq() {
@@ -24,16 +26,29 @@ Motor& Ojos::getParpado_der() {
     return parpado_der;
 }
 
-int* Ojos::getPosActuales() {
+float* Ojos::getPosActuales() {
     int pos[2];
     pos[0] = iris_izq.getActualPosition();
     pos[1] = iris_der.getActualPosition();
     return pos;
 }
 
-int* Ojos::getLimIris() {
+float* Ojos::getLimIris() {
     int lim[2];
     lim[0] = iris_izq.getMinPosition();
-    lim[1] = iris_der.getMaxPosition();
+    lim[1] = iris_izq.getMaxPosition();
     return lim;
+}
+
+Motor** Ojos::getAllMotors() {
+    Motor* motors[4];
+    motors[0] = &iris_izq;
+    motors[1] = &iris_der;
+    motors[2] = &parpado_izq;
+    motors[3] = &parpado_der;
+    return motors;
+}
+
+int Ojos::getCantMotores() {
+    return cant_motores;
 }

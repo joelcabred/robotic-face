@@ -7,6 +7,8 @@ private:
   Motor parpado_izq;
   Motor parpado_der;
 
+  unsigned int cant_motores;
+
 public:
   Ojos(Motor ir_izq, Motor ir_der, Motor par_izq, Motor par_der);
 
@@ -21,4 +23,8 @@ public:
   int* getPosActuales();
 
   int* getLimIris();
+
+  Motor** getAllMotors();
+
+  int getCantMotores();
 };

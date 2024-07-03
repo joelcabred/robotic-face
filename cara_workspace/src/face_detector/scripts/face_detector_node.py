@@ -15,11 +15,11 @@ def callback(data):
     rgb_frame = frame[:, :, ::-1]
 
     small_frame = cv2.resize(frame, (0, 0), fx=0.25, fy=0.25)
-    print(small_frame.shape[0],small_frame.shape[1])
+    #print(small_frame.shape[0],small_frame.shape[1])
 
     face_locations = face_recognition.face_locations(small_frame)
 
-    print("I found {} face(s) in this photograph.".format(len(face_locations)))
+    #print("I found {} face(s) in this photograph.".format(len(face_locations)))
 
     for face_location in face_locations:
 
@@ -30,7 +30,7 @@ def callback(data):
         x = int(round(x/small_frame.shape[1],2)*100)
         y = int(round(y/small_frame.shape[0],2)*100)
 
-        print('center: ',x,y)
+        #print('center: ',x,y)
         msg = ArrayInt()
         msg.data = [x,y]
         pub.publish(msg)

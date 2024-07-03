@@ -4,6 +4,8 @@ class Cuello {
 private:
   Motor cuello_izq;
   Motor cuello_der;
+
+  unsigned int cant_motores;
 public:
   Cuello(Motor izq, Motor der);
 
@@ -11,5 +13,7 @@ public:
 
   Motor& getCuello_der();
 
-  Motor* getAllMotors();
+  Motor** getAllMotors();
+
+  int getCantMotores();
 };

@@ -7,6 +7,8 @@ private:
   Motor ceja_der1;
   Motor ceja_der2;
 
+  unsigned int cant_motores;
+
 public:
   Cejas(Motor izq1, Motor izq2, Motor der1, Motor der2);
 
@@ -18,5 +20,8 @@ public:
 
   Motor& getCeja_der2();
 
-  Motor* getAllMotors();
+  Motor** getAllMotors();
+
+  int getCantMotores();
+
 };

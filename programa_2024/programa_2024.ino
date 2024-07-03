@@ -58,18 +58,19 @@ void setup() {
   }
 
   cara.reset_motors();
+  Serial.println("MOTORES RESETEADOS");
 }
 
 void loop() {
   cara.close_eyes();
-  delay(1000);
+  delay(10);
   cara.open_eyes();
   delay(1000);
-  // cara.raise_neck();
-  // delay(1000);
-  // cara.lift_neck();
-  // delay(1000);
-  //bool received_command = false;
+  cara.raise_neck();
+  delay(1000);
+  cara.lift_neck();
+  delay(1000);
+  // bool received_command = false;
   // while (Serial.available() > 0) {
   //   int pin = Serial.readStringUntil(':').toInt();
   //   int posicion = Serial.readStringUntil(':').toInt();

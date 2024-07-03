@@ -1,10 +1,60 @@
 #include "../include/Cara.h"
-
+#include <stdlib.h>
 Cara::Cara(Ojos* oj, Cuello* cue, Cejas* cej)
     : ojos(oj), cuello(cue), cejas(cej) {
+    // ojos = oj;
+    // cuello = cue;
+    // cejas = cej;
+
+    // cant_motores = 0;
+
+    // Motor** motores_act = ojos->getAllMotors();  
+    // int cantMotores_act = ojos->getCantMotores();
+    
+    // for (int i = 0; i < cantMotores_act; i++) {
+    //     motores[i] = motores_act[i];
+    // }
+
+    // cant_motores += cantMotores_act;
+
+    // motores_act = cuello->getAllMotors();
+    // cantMotores_act = cuello->getCantMotores();
+
+    // for (int i = 0; i < cantMotores_act; i++) {
+    //     motores[i+cant_motores] = motores_act[i];
+    // }
+
+    // cant_motores += cantMotores_act;
+
+    // motores_act = cejas->getAllMotors();
+    // cantMotores_act = cejas->getCantMotores();
+
+    // for (int i = 0; i < cantMotores_act; i++) {
+    //     motores[i+cant_motores] = motores_act[i];
+    // }
+
+    // cant_motores += cantMotores_act;
+
     ojos = oj;
     cuello = cue;
     cejas = cej;
+
+    motores[0] = &ojos->getIris_der();
+    motores[1] = &ojos->getIris_izq();
+    motores[2] = &ojos->getParpado_der();
+    motores[3] = &ojos->getParpado_izq();
+    motores[4] = &cuello->getCuello_der();
+    motores[5] = &cuello->getCuello_izq();
+    motores[6] = &cejas->getCeja_der1();
+    motores[7] = &cejas->getCeja_der2();
+    motores[8] = &cejas->getCeja_izq1();
+    motores[9] = &cejas->getCeja_izq2();
+
+    cant_motores = 10;
+}
+
+void Cara::getCantMotores() {
+    return cant_motores;
 }
 
 void Cara::raise_neck() {
@@ -75,14 +125,14 @@ void Cara::open_eyes() {
     ojos->getParpado_der().setDesiredPosition(ojos->getParpado_der().getNeutralPosition());
 
 
-    moveUntilEnd(0.15);
+    moveUntilEnd(0.02);
 }
 
 void Cara::close_eyes() {
     ojos->getParpado_izq().setDesiredPosition(ojos->getParpado_izq().getMaxPosition());
     ojos->getParpado_der().setDesiredPosition(ojos->getParpado_der().getMinPosition());
 
-    moveUntilEnd(0.15);
+    moveUntilEnd(0.03);
 }
 
 void Cara::reset_motors() {
@@ -94,27 +144,11 @@ void Cara::reset_motors() {
 
 
     moveUntilEnd(0.55);
-    Serial.println("MOTORES RESETEADOS");
 }
 
 
 
 Motor** Cara::getAllMotors() {
-    Motor* iris_der = &ojos->getIris_der();
-    Motor* iris_izq = &ojos->getIris_izq();
-    Motor* parpado_der = &ojos->getParpado_der();
-    Motor* parpado_izq = &ojos->getParpado_izq();
-    Motor* cuello_der = &cuello->getCuello_der();
-    Motor* cuello_izq = &cuello->getCuello_izq();
-    Motor* ceja_der1 = &cejas->getCeja_der1();
-    Motor* ceja_der2 = &cejas->getCeja_der2();
-    Motor* ceja_izq1 = &cejas->getCeja_izq1();
-    Motor* ceja_izq2 = &cejas->getCeja_izq2();
-
-    Motor** motores = new Motor* [10] {
-      parpado_der, parpado_izq, iris_der, iris_izq, cuello_der, cuello_izq, ceja_der1, ceja_der2, ceja_izq1, ceja_izq2
-    };
-
     return motores;
 }
 
@@ -124,7 +158,7 @@ Motor* Cara::getMotorByPin(int pin) {
     bool found = false;
     int i = 0;
 
-    Motor* motor = NULL;
+    Motor* motor = 0;
 
     while (!found && i < cant_motores) {
       motor = motores[i];
@@ -165,4 +199,12 @@ void Cara::moveUntilEnd(float alpha) {
 
 void Cara::move_motor(int pin, int degree) {
 
+}
+
+float* Cara::getPosIrisActuales() {
+    return ojos->getPosActuales();
+}
+
+float* Cara::getLimIris() {
+    return ojos->getLimIris();
 }

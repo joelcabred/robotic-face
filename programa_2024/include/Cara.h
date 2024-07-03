@@ -4,11 +4,15 @@
 
 class Cara {
 private:
+  unsigned int cant_motores;
   Ojos* ojos;
   Cuello* cuello;
   Cejas* cejas;
+  Motor* motores[10];
 public:
   Cara(Ojos* oj, Cuello* cue, Cejas* cej);
+
+  void getCantMotores();
 
   void raise_neck();
 
@@ -37,4 +41,8 @@ public:
   void moveUntilEnd(float alpha);
 
   void move_motor(int pin, int degree);
+
+  int* getPosIrisActuales();
+
+  int* getLimIris();
 };
