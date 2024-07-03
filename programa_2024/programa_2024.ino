@@ -307,12 +307,25 @@ private:
   Ojos* ojos;
   Cuello* cuello;
   Cejas* cejas;
+  Motor* motores[10];
 public:
   Cara(Ojos* oj, Cuello* cue, Cejas* cej)
     : ojos(oj), cuello(cue), cejas(cej) {
     ojos = oj;
     cuello = cue;
     cejas = cej;
+
+    motores[0] = &ojos->getIris_der();
+    motores[1] = &ojos->getIris_izq();
+    motores[2] = &ojos->getParpado_der();
+    motores[3] = &ojos->getParpado_izq();
+    motores[4] = &cuello->getCuello_der();
+    motores[5] = &cuello->getCuello_izq();
+    motores[6] = &cejas->getCeja_der1();
+    motores[7] = &cejas->getCeja_der2();
+    motores[8] = &cejas->getCeja_izq1();
+    motores[9] = &cejas->getCeja_izq2();
+
   }
 
   void raise_neck() {
@@ -383,14 +396,14 @@ public:
     ojos->getParpado_der().setDesiredPosition(ojos->getParpado_der().getNeutralPosition());
 
 
-    moveUntilEnd(0.15);
+    moveUntilEnd(0.3);
   }
 
   void close_eyes() {
     ojos->getParpado_izq().setDesiredPosition(ojos->getParpado_izq().getMaxPosition());
     ojos->getParpado_der().setDesiredPosition(ojos->getParpado_der().getMinPosition());
 
-    moveUntilEnd(0.15);
+    moveUntilEnd(0.3);
   }
 
   void reset_motors() {
@@ -408,21 +421,6 @@ public:
 
 
   Motor** getAllMotors() {
-    Motor* iris_der = &ojos->getIris_der();
-    Motor* iris_izq = &ojos->getIris_izq();
-    Motor* parpado_der = &ojos->getParpado_der();
-    Motor* parpado_izq = &ojos->getParpado_izq();
-    Motor* cuello_der = &cuello->getCuello_der();
-    Motor* cuello_izq = &cuello->getCuello_izq();
-    Motor* ceja_der1 = &cejas->getCeja_der1();
-    Motor* ceja_der2 = &cejas->getCeja_der2();
-    Motor* ceja_izq1 = &cejas->getCeja_izq1();
-    Motor* ceja_izq2 = &cejas->getCeja_izq2();
-
-    Motor** motores = new Motor* [10] {
-      parpado_der, parpado_izq, iris_der, iris_izq, cuello_der, cuello_izq, ceja_der1, ceja_der2, ceja_izq1, ceja_izq2
-    };
-
     return motores;
   }
 
@@ -450,15 +448,16 @@ public:
       enPosObjetivo = true;
 
       Motor** motores = getAllMotors();
-
+      
       for (int i = 0; i < cant_motores; i++) {
         float actualPos = motores[i]->getActualPosition();
         float lastPos = motores[i]->getLastPosition();
         float desiredPos = motores[i]->getDesiredPosition();
 
         actualPos = ((desiredPos * alpha) + (lastPos * (1 - alpha)));
-
-        // Serial.print(i);
+        // Serial.print("cant_motores: ");
+        // Serial.println(cant_motores);
+        //Serial.println(i);
         // Serial.print(": ");
         // Serial.print(desiredPos);
         // Serial.print(" * ");
@@ -469,12 +468,14 @@ public:
         // Serial.print(1-alpha);
         // Serial.print(" = ");
         // Serial.println(actualPos);
-        //Serial.print(", ");
-        //Serial.println(desiredPos);
+        // Serial.print(", ");
+        // Serial.println(desiredPos);
 
         lastPos = actualPos;
 
         motores[i]->moveToDegree(actualPos);
+
+        Serial.println(i);
 
         motores[i]->setActualPosition(actualPos);
 
@@ -483,6 +484,7 @@ public:
 
       //enPosObjetivo =false;
     } while (!(enPosObjetivo));
+    
   }
 
   void move_motor(int pin, int degree) {
@@ -528,37 +530,37 @@ void loop() {
   // delay(1000);
   // cara.open_eyes();
   // delay(1000);
-  // cara.raise_neck();
-  // delay(1000);
-  // cara.lift_neck();
-  // delay(1000);
-  bool received_command = false;
-  while (Serial.available() > 0) {
-    int pin = Serial.readStringUntil(':').toInt();
-    int posicion = Serial.readStringUntil(':').toInt();
-    Serial.println(1);
+  cara.raise_neck();
+  delay(1000);
+  cara.lift_neck();
+  delay(1000);
+  // bool received_command = false;
+  // while (Serial.available() > 0) {
+  //   int pin = Serial.readStringUntil(':').toInt();
+  //   int posicion = Serial.readStringUntil(':').toInt();
+  //   Serial.println(1);
 
-    if (pin < MIN_PIN || pin > MAX_PIN) {
-      Serial.println(pin);
-      Serial.println("Pin invalido");
-      return;
-    } else {
-      Serial.println(2);
-      Motor* motor = cara.getMotorByPin(pin);
-      int minPos = motor->getMinPosition();
-      int maxPos = motor->getMaxPosition();
-      Serial.println(3);
-      if (posicion > minPos and posicion < maxPos) {
-        motor->setDesiredPosition(posicion);
-        Serial.println(4);
-      } else
-        motor->setDesiredPosition(motor->getNeutralPosition());
-      received_command = true;
-    }
-  }
-  if (received_command) {
-    Serial.write('a');
-    received_command = false;
-    cara.moveUntilEnd(0.1);
-  }
+  //   if (pin < MIN_PIN || pin > MAX_PIN) {
+  //     Serial.println(pin);
+  //     Serial.println("Pin invalido");
+  //     return;
+  //   } else {
+  //     Serial.println(2);
+  //     Motor* motor = cara.getMotorByPin(pin);
+  //     int minPos = motor->getMinPosition();
+  //     int maxPos = motor->getMaxPosition();
+  //     Serial.println(3);
+  //     if (posicion > minPos and posicion < maxPos) {
+  //       motor->setDesiredPosition(posicion);
+  //       Serial.println(4);
+  //     } else
+  //       motor->setDesiredPosition(motor->getNeutralPosition());
+  //     received_command = true;
+  //   }
+  // }
+  // if (received_command) {
+  //   Serial.write('a');
+  //   received_command = false;
+  //   cara.moveUntilEnd(0.1);
+  // }
 }
