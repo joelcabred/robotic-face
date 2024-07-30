@@ -1,3 +1,6 @@
+#ifndef CEJAS_H
+#define CEJAS_H
+
 #include "./Motor.h"
 
 class Cejas {
@@ -25,3 +28,5 @@ public:
   int getCantMotores();
 
 };
+
+#endif

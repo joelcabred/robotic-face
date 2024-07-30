@@ -84,7 +84,7 @@ float Motor::getDesiredPosition() {
 bool Motor::moveToDegree(float grado) {
     if (!(grado < minPosition || grado > maxPosition)) {
         this->motor->write(int(grado));
-        actualPosition = grado;
+        setActualPosition(grado);
     } else {
         return false;
     }

@@ -1,5 +1,7 @@
 file(REMOVE_RECURSE
+  "/home/joel/fing/cara/cara_workspace/devel/share/gennodejs/ros/face_detector/msg/ArrayEyebrows.js"
   "/home/joel/fing/cara/cara_workspace/devel/share/gennodejs/ros/face_detector/msg/ArrayInt.js"
+  "/home/joel/fing/cara/cara_workspace/devel/share/gennodejs/ros/face_detector/msg/ArrayPair.js"
   "CMakeFiles/face_detector_generate_messages_nodejs"
 )
 

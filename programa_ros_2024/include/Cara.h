@@ -1,3 +1,6 @@
+#ifndef CARA_H
+#define CARA_H
+
 #include "./Ojos.h"
 #include "./Cuello.h"
 #include "./Cejas.h"
@@ -21,6 +24,8 @@ public:
   void raise_neck(int degree);
 
   void lift_neck(int degree);
+
+  void turn_neck(int degree);
 
   void raise_neck(int degree_left, int degree_right);
 
@@ -47,4 +52,12 @@ public:
   float* getLimIris();
 
   float getLimMinIris();
+
+  float* getPosCuelloActuales();
+
+  float* getLimCuello();
+
+  float* getNeutralPositionCuello();
 };
+
+#endif

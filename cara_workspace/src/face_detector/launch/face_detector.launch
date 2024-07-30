@@ -1,11 +1,4 @@
 <launch>
-    <arg name="arduino_port" default="/dev/ttyUSB0"/>
     <node pkg="face_detector" type="camera_node.py" name="camera_node" output="screen"/>
     <node pkg="face_detector" type="face_detector_node.py" name="face_detector_node" output="screen"/>
-    
-    <node name="arduino" pkg="rosserial_python" type="serial_node.py" output="screen">
-        <param name="baud" value="57600" />
-        <param name="port" value="$(arg arduino_port)" />
-    </node>
-
 </launch>

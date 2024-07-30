@@ -49,8 +49,9 @@ Cara::Cara(Ojos* oj, Cuello* cue, Cejas* cej)
     motores[7] = &cejas->getCeja_der2();
     motores[8] = &cejas->getCeja_izq1();
     motores[9] = &cejas->getCeja_izq2();
+    motores[10] = &cuello->getCuello_abajo();
 
-    cant_motores = 10;
+    cant_motores = 11;
 }
 
 void Cara::getCantMotores() {
@@ -84,7 +85,7 @@ void Cara::raise_neck(int degree) {
     cuello_der->setDesiredPosition(cuello_der->getActualPosition() - degree);
     cuello_izq->setDesiredPosition(cuello_izq->getActualPosition() + degree);
 
-    moveUntilEnd(0.05);
+    //moveUntilEnd(0.02);
 }
 
 void Cara::lift_neck(int degree) {
@@ -105,18 +106,23 @@ void Cara::raise_neck(int degree_left, int degree_right) {
     moveUntilEnd(0.03);
 }
 
+void Cara::turn_neck(int degree) {
+    cuello->getCuello_abajo().setDesiredPosition(degree);
+    //moveUntilEnd(0.05);
+}
+
 void Cara::look_to(int degree) {
     ojos->getIris_der().setDesiredPosition(degree);
     ojos->getIris_izq().setDesiredPosition(degree);
 
-    moveUntilEnd(0.05);
+    //moveUntilEnd(0.05);
 }
 
 void Cara::look_to(int degree_left, int degree_right) {
     ojos->getIris_izq().setDesiredPosition(degree_left);
     ojos->getIris_der().setDesiredPosition(degree_right);
 
-    moveUntilEnd(0.05);
+    //moveUntilEnd(0.05);
 }
 
 void Cara::open_eyes() {
@@ -142,11 +148,8 @@ void Cara::reset_motors() {
       motores[i]->setDesiredPosition(motores[i]->getNeutralPosition());
     }
 
-
     moveUntilEnd(0.55);
 }
-
-
 
 Motor** Cara::getAllMotors() {
     return motores;
@@ -188,7 +191,7 @@ void Cara::moveUntilEnd(float alpha) {
 
         motores[i]->moveToDegree(actualPos);
 
-        motores[i]->setActualPosition(actualPos);
+        //motores[i]->setActualPosition(actualPos);
 
         enPosObjetivo = enPosObjetivo && (abs(int(actualPos) - int(desiredPos)) <= 6);
       }
@@ -211,4 +214,16 @@ float* Cara::getLimIris() {
 
 float Cara::getLimMinIris() {
     return ojos->getLimMinIris();
+}
+
+float* Cara::getPosCuelloActuales() {
+    return cuello->getPosActuales();
+}
+
+float* Cara::getLimCuello() {
+    return cuello->getLimCuello();
+}
+
+float* Cara::getNeutralPositionCuello() {
+    return cuello->getNeutralPositionCuello();
 }

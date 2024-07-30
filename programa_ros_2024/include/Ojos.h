@@ -1,3 +1,6 @@
+#ifndef OJOS_H
+#define OJOS_H
+
 #include "./Motor.h"
 
 class Ojos {
@@ -30,3 +33,5 @@ public:
 
   float getLimMinIris();
 };
+
+#endif

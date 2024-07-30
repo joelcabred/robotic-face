@@ -1,5 +1,7 @@
 file(REMOVE_RECURSE
+  "/home/joel/fing/cara/cara_workspace/devel/share/common-lisp/ros/face_detector/msg/ArrayEyebrows.lisp"
   "/home/joel/fing/cara/cara_workspace/devel/share/common-lisp/ros/face_detector/msg/ArrayInt.lisp"
+  "/home/joel/fing/cara/cara_workspace/devel/share/common-lisp/ros/face_detector/msg/ArrayPair.lisp"
   "CMakeFiles/face_detector_generate_messages_lisp"
 )
 

@@ -1,6 +1,6 @@
 # generated from genmsg/cmake/pkg-genmsg.context.in
 
-messages_str = "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayInt.msg"
+messages_str = "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayInt.msg;/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayPair.msg;/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayEyebrows.msg"
 services_str = ""
 pkg_name = "face_detector"
 dependencies_str = "std_msgs"
