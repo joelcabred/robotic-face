@@ -1,1 +1,1 @@
-<iframe src="https://docs.google.com/document/d/e/2PACX-1vTddxgtZuy963F6FS_08ceuNPYzceVAWhu72WCaTGFy3uFjsQpUHfa6hr5vJBH_gyGwkDhVN0lefyTG/pub?embedded=true"></iframe>
+Más información del proyecto [aquí](https://docs.google.com/document/d/1RhPwwrPR9fYNwpkePObZ0GE_ChwoT4FpPao_kGcwXvA/edit?usp=sharing).
