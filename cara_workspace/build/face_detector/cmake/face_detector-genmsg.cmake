@@ -1,6 +1,6 @@
 # generated from genmsg/cmake/pkg-genmsg.cmake.em
 
-message(STATUS "face_detector: 1 messages, 0 services")
+message(STATUS "face_detector: 3 messages, 0 services")
 
 set(MSG_I_FLAGS "-Iface_detector:/home/joel/fing/cara/cara_workspace/src/face_detector/msg;-Istd_msgs:/opt/ros/noetic/share/std_msgs/cmake/../msg")
 
@@ -22,6 +22,16 @@ add_custom_target(_face_detector_generate_messages_check_deps_${_filename}
   COMMAND ${CATKIN_ENV} ${PYTHON_EXECUTABLE} ${GENMSG_CHECK_DEPS_SCRIPT} "face_detector" "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayInt.msg" ""
 )
 
+get_filename_component(_filename "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayPair.msg" NAME_WE)
+add_custom_target(_face_detector_generate_messages_check_deps_${_filename}
+  COMMAND ${CATKIN_ENV} ${PYTHON_EXECUTABLE} ${GENMSG_CHECK_DEPS_SCRIPT} "face_detector" "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayPair.msg" "face_detector/ArrayInt"
+)
+
+get_filename_component(_filename "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayEyebrows.msg" NAME_WE)
+add_custom_target(_face_detector_generate_messages_check_deps_${_filename}
+  COMMAND ${CATKIN_ENV} ${PYTHON_EXECUTABLE} ${GENMSG_CHECK_DEPS_SCRIPT} "face_detector" "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayEyebrows.msg" "face_detector/ArrayPair:face_detector/ArrayInt"
+)
+
 #
 #  langs = gencpp;geneus;genlisp;gennodejs;genpy
 #
@@ -32,6 +42,18 @@ _generate_msg_cpp(face_detector
   "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayInt.msg"
   "${MSG_I_FLAGS}"
   ""
+  ${CATKIN_DEVEL_PREFIX}/${gencpp_INSTALL_DIR}/face_detector
+)
+_generate_msg_cpp(face_detector
+  "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayPair.msg"
+  "${MSG_I_FLAGS}"
+  "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayInt.msg"
+  ${CATKIN_DEVEL_PREFIX}/${gencpp_INSTALL_DIR}/face_detector
+)
+_generate_msg_cpp(face_detector
+  "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayEyebrows.msg"
+  "${MSG_I_FLAGS}"
+  "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayPair.msg;/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayInt.msg"
   ${CATKIN_DEVEL_PREFIX}/${gencpp_INSTALL_DIR}/face_detector
 )
 
@@ -51,6 +73,10 @@ add_dependencies(face_detector_generate_messages face_detector_generate_messages
 # add dependencies to all check dependencies targets
 get_filename_component(_filename "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayInt.msg" NAME_WE)
 add_dependencies(face_detector_generate_messages_cpp _face_detector_generate_messages_check_deps_${_filename})
+get_filename_component(_filename "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayPair.msg" NAME_WE)
+add_dependencies(face_detector_generate_messages_cpp _face_detector_generate_messages_check_deps_${_filename})
+get_filename_component(_filename "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayEyebrows.msg" NAME_WE)
+add_dependencies(face_detector_generate_messages_cpp _face_detector_generate_messages_check_deps_${_filename})
 
 # target for backward compatibility
 add_custom_target(face_detector_gencpp)
@@ -65,6 +91,18 @@ _generate_msg_eus(face_detector
   "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayInt.msg"
   "${MSG_I_FLAGS}"
   ""
+  ${CATKIN_DEVEL_PREFIX}/${geneus_INSTALL_DIR}/face_detector
+)
+_generate_msg_eus(face_detector
+  "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayPair.msg"
+  "${MSG_I_FLAGS}"
+  "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayInt.msg"
+  ${CATKIN_DEVEL_PREFIX}/${geneus_INSTALL_DIR}/face_detector
+)
+_generate_msg_eus(face_detector
+  "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayEyebrows.msg"
+  "${MSG_I_FLAGS}"
+  "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayPair.msg;/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayInt.msg"
   ${CATKIN_DEVEL_PREFIX}/${geneus_INSTALL_DIR}/face_detector
 )
 
@@ -84,6 +122,10 @@ add_dependencies(face_detector_generate_messages face_detector_generate_messages
 # add dependencies to all check dependencies targets
 get_filename_component(_filename "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayInt.msg" NAME_WE)
 add_dependencies(face_detector_generate_messages_eus _face_detector_generate_messages_check_deps_${_filename})
+get_filename_component(_filename "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayPair.msg" NAME_WE)
+add_dependencies(face_detector_generate_messages_eus _face_detector_generate_messages_check_deps_${_filename})
+get_filename_component(_filename "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayEyebrows.msg" NAME_WE)
+add_dependencies(face_detector_generate_messages_eus _face_detector_generate_messages_check_deps_${_filename})
 
 # target for backward compatibility
 add_custom_target(face_detector_geneus)
@@ -98,6 +140,18 @@ _generate_msg_lisp(face_detector
   "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayInt.msg"
   "${MSG_I_FLAGS}"
   ""
+  ${CATKIN_DEVEL_PREFIX}/${genlisp_INSTALL_DIR}/face_detector
+)
+_generate_msg_lisp(face_detector
+  "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayPair.msg"
+  "${MSG_I_FLAGS}"
+  "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayInt.msg"
+  ${CATKIN_DEVEL_PREFIX}/${genlisp_INSTALL_DIR}/face_detector
+)
+_generate_msg_lisp(face_detector
+  "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayEyebrows.msg"
+  "${MSG_I_FLAGS}"
+  "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayPair.msg;/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayInt.msg"
   ${CATKIN_DEVEL_PREFIX}/${genlisp_INSTALL_DIR}/face_detector
 )
 
@@ -117,6 +171,10 @@ add_dependencies(face_detector_generate_messages face_detector_generate_messages
 # add dependencies to all check dependencies targets
 get_filename_component(_filename "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayInt.msg" NAME_WE)
 add_dependencies(face_detector_generate_messages_lisp _face_detector_generate_messages_check_deps_${_filename})
+get_filename_component(_filename "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayPair.msg" NAME_WE)
+add_dependencies(face_detector_generate_messages_lisp _face_detector_generate_messages_check_deps_${_filename})
+get_filename_component(_filename "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayEyebrows.msg" NAME_WE)
+add_dependencies(face_detector_generate_messages_lisp _face_detector_generate_messages_check_deps_${_filename})
 
 # target for backward compatibility
 add_custom_target(face_detector_genlisp)
@@ -131,6 +189,18 @@ _generate_msg_nodejs(face_detector
   "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayInt.msg"
   "${MSG_I_FLAGS}"
   ""
+  ${CATKIN_DEVEL_PREFIX}/${gennodejs_INSTALL_DIR}/face_detector
+)
+_generate_msg_nodejs(face_detector
+  "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayPair.msg"
+  "${MSG_I_FLAGS}"
+  "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayInt.msg"
+  ${CATKIN_DEVEL_PREFIX}/${gennodejs_INSTALL_DIR}/face_detector
+)
+_generate_msg_nodejs(face_detector
+  "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayEyebrows.msg"
+  "${MSG_I_FLAGS}"
+  "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayPair.msg;/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayInt.msg"
   ${CATKIN_DEVEL_PREFIX}/${gennodejs_INSTALL_DIR}/face_detector
 )
 
@@ -150,6 +220,10 @@ add_dependencies(face_detector_generate_messages face_detector_generate_messages
 # add dependencies to all check dependencies targets
 get_filename_component(_filename "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayInt.msg" NAME_WE)
 add_dependencies(face_detector_generate_messages_nodejs _face_detector_generate_messages_check_deps_${_filename})
+get_filename_component(_filename "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayPair.msg" NAME_WE)
+add_dependencies(face_detector_generate_messages_nodejs _face_detector_generate_messages_check_deps_${_filename})
+get_filename_component(_filename "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayEyebrows.msg" NAME_WE)
+add_dependencies(face_detector_generate_messages_nodejs _face_detector_generate_messages_check_deps_${_filename})
 
 # target for backward compatibility
 add_custom_target(face_detector_gennodejs)
@@ -164,6 +238,18 @@ _generate_msg_py(face_detector
   "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayInt.msg"
   "${MSG_I_FLAGS}"
   ""
+  ${CATKIN_DEVEL_PREFIX}/${genpy_INSTALL_DIR}/face_detector
+)
+_generate_msg_py(face_detector
+  "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayPair.msg"
+  "${MSG_I_FLAGS}"
+  "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayInt.msg"
+  ${CATKIN_DEVEL_PREFIX}/${genpy_INSTALL_DIR}/face_detector
+)
+_generate_msg_py(face_detector
+  "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayEyebrows.msg"
+  "${MSG_I_FLAGS}"
+  "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayPair.msg;/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayInt.msg"
   ${CATKIN_DEVEL_PREFIX}/${genpy_INSTALL_DIR}/face_detector
 )
 
@@ -182,6 +268,10 @@ add_dependencies(face_detector_generate_messages face_detector_generate_messages
 
 # add dependencies to all check dependencies targets
 get_filename_component(_filename "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayInt.msg" NAME_WE)
+add_dependencies(face_detector_generate_messages_py _face_detector_generate_messages_check_deps_${_filename})
+get_filename_component(_filename "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayPair.msg" NAME_WE)
+add_dependencies(face_detector_generate_messages_py _face_detector_generate_messages_check_deps_${_filename})
+get_filename_component(_filename "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayEyebrows.msg" NAME_WE)
 add_dependencies(face_detector_generate_messages_py _face_detector_generate_messages_check_deps_${_filename})
 
 # target for backward compatibility

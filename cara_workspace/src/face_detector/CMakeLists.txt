@@ -50,6 +50,8 @@ find_package(catkin REQUIRED COMPONENTS
 add_message_files(
   FILES
   ArrayInt.msg
+  ArrayPair.msg
+  ArrayEyebrows.msg
 )
 
 ## Generate services in the 'srv' folder

@@ -19,14 +19,14 @@ def getImageMessage(frame):
 if __name__ == '__main__':
     bridge = CvBridge()
     rospy.init_node('camera_node')
-    cap = cv2.VideoCapture(0)
+    cap = cv2.VideoCapture(4)
     pub = rospy.Publisher('/camera/rgb/image_raw', Image, queue_size=10)
     while not rospy.is_shutdown():
         ret, frame = cap.read()
         if ret:
             imagen = bridge.cv2_to_imgmsg(frame,encoding='passthrough')
             pub.publish(imagen)
-        rospy.sleep(0.1)
+        #rospy.sleep(0.05)
     cap.release()
     cv2.destroyAllWindows()
     

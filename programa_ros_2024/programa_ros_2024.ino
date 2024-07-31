@@ -2,7 +2,13 @@
 #include <Servo.h>
 #include <string.h>
 #include <face_detector/ArrayInt.h>
+// #include <face_detector/ArrayPair.h>
+// #include <face_detector/ArrayEyebrows.h>
 #include <std_msgs/Int16.h>
+#include "include/Motor.h"
+#include "include/Cara.h"
+
+ros::NodeHandle nh;
 
 
 
@@ -10,8 +16,11 @@ Servo motor;
 
 int pos = 90;
 
-#define cant_motores 10
+#define cant_motores 11
 #define PRIMER_MOTOR 3
+
+#define MIN_PIN 3
+#define MAX_PIN 12
 
 #define parpado_der_pin 3  //90
 #define parpado_izq_pin 4  //90
@@ -23,231 +32,7 @@ int pos = 90;
 #define ceja_der2_pin 10
 #define ceja_izq2_pin 12
 #define ceja_izq1_pin 11 //la de mas abajo
-
-
-
-
-class Motor{
-  private:
-    int pin;
-    Servo motor;
-    int neutralPosition;
-    int minPosition;
-    int maxPosition;
-    int actualPosition;
-  public:
-    Motor(int pin_des,Servo motor_des,int neutral,int min,int max){
-      pin = pin_des;
-      motor = motor_des;
-      neutralPosition = neutral;
-      minPosition = min;
-      maxPosition = max;
-      actualPosition = neutral;
-    }
-
-    void setPin(int pin_des){
-      pin = pin_des;
-    }
-    void setNeutralPosition(int neutralPos){
-      neutralPosition = neutralPos;
-    }
-    void setMinPosition(int min){
-      minPosition = min;
-    }
-    void setMaxPosition(int max){
-      maxPosition = max;
-    }
-    void setMotor(Servo motor_servo){
-      motor = motor_servo;
-    }
-
-    int getPin(){
-      return pin;
-    }
-    int getNeutralPosition(){
-      return neutralPosition;
-    }
-    int getMinPosition(){
-      return minPosition;
-    }
-    int getMaxPosition(){
-      return maxPosition;
-    }
-    Servo getMotor(){
-      return motor;
-    }
-    int getActualPosition(){
-      return actualPosition;
-    }
-
-    void moveToDegree(int grado){
-      if (!(grado < minPosition || grado > maxPosition)){
-        this->motor.write(int(grado));
-        actualPosition = grado;
-      }
-      else{
-        Serial.println("Te pasaste del valor!");
-      }
-      //PONER EXCEPCION
-    }
-};
-
-class Ceja{
-  private:
-    Servo motor1; //el de mas abajo
-    Servo motor2;
-  public:
-    Ceja(Servo mot1, Servo mot2):motor1(mot1),motor2(mot2){
-      motor1 = mot1;
-      motor2 = mot2;
-    }
-};
-
-class Cuello{
-  private:
-    Motor cuello_izq;
-    Motor cuello_der;
-  public:
-    Cuello(Motor izq,Motor der) : cuello_izq(izq),cuello_der(der){
-      cuello_izq = izq;
-      cuello_der = der;
-    }
-
-    void look_up(){
-      int pos_der = cuello_der.getMinPosition();
-      int pos_izq = cuello_izq.getMaxPosition();
-
-      cuello_der.moveToDegree(pos_der);
-      cuello_izq.moveToDegree(pos_izq);
-    }
-
-    void look_down(){
-      int pos_der = cuello_der.getMaxPosition();
-      int pos_izq = cuello_izq.getMinPosition();
-
-      cuello_der.moveToDegree(pos_der);
-      cuello_izq.moveToDegree(pos_izq);
-    }
-
-    void look_up(int degree){
-      int pos_der = cuello_der.getActualPosition();
-      int pos_izq = cuello_izq.getActualPosition();
-
-      pos_der-=degree;
-      pos_izq+=degree;
-      cuello_der.moveToDegree(pos_der);
-      cuello_izq.moveToDegree(pos_izq);
-    }
-
-    void look_down(int degree){
-      int pos_der = cuello_der.getActualPosition();
-      int pos_izq = cuello_izq.getActualPosition();
-
-      pos_der+=degree;
-      pos_izq-=degree;
-      cuello_der.moveToDegree(pos_der);
-      cuello_izq.moveToDegree(pos_izq);
-    }
-
-    void look_to(int degree_left, int degree_right){
-      cuello_der.moveToDegree(degree_left);
-      cuello_izq.moveToDegree(degree_right);
-    }
-
-
-  
-
-
-};
-
-class Ojos{
-  private:
-    Motor iris_izq;
-    Motor iris_der;
-    Motor parpado_izq;
-    Motor parpado_der;
-
-  public:
-    Ojos(Motor ir_izq, Motor ir_der,Motor par_izq,Motor par_der):parpado_izq(par_izq),parpado_der(par_der),iris_izq(ir_izq),iris_der(ir_der){
-      iris_izq = ir_izq;
-      iris_der = ir_der;
-      parpado_izq = par_izq;
-      parpado_der = par_der;
-    }
-
-    Motor getIris_izq(){
-      return iris_izq;
-    }
-
-    Motor getIris_der(){
-      return iris_der;
-    }
-
-    Motor getParpado_izq(){
-      return parpado_izq;
-    }
-
-    Motor getParpado_der(){
-      return parpado_der;
-    }
-
-    int* getPosActuales(){
-      int pos[2];
-      pos[0] = iris_izq.getActualPosition();
-      pos[1] = iris_der.getActualPosition();
-      return pos;
-    }
-
-    int* getLimIris(){
-      int lim[2];
-      lim[0] = iris_izq.getMinPosition();
-      lim[1] = iris_der.getMaxPosition();
-      return lim;
-    }
-
-    void open(){
-      parpado_izq.moveToDegree(parpado_izq.getMaxPosition());
-      parpado_der.moveToDegree(parpado_der.getMinPosition());
-    }
-
-    void close(){
-      parpado_izq.moveToDegree(parpado_izq.getNeutralPosition());
-      parpado_der.moveToDegree(parpado_der.getNeutralPosition());
-    }
-
-    void look_to(int degree){
-      iris_izq.moveToDegree(degree);
-      iris_der.moveToDegree(degree);
-    }
-
-    void look_to(int degree_left, int degree_right){
-      iris_izq.moveToDegree(degree_left);
-      iris_der.moveToDegree(degree_right);
-    }
-
-};
-
-
-int posicionesNeutras[] = {90, 90, 90, 90, 80, 90, 90, 90, 90, 90};
-
-Servo motores[cant_motores];
-
-Motor parpado_der(parpado_der_pin,motores[0],90,18,90);
-Motor parpado_izq(parpado_izq_pin,motores[1],80,80,150);
-Motor iris_der(iris_der_pin,motores[2],90,35,145);
-Motor iris_izq(iris_izq_pin,motores[3],90,35,145);
-Motor cuello_der(cuello_der_pin,motores[4],90,35,145);
-Motor cuello_izq(cuello_izq_pin,motores[5],90,35,145);
-Motor ceja_der1(ceja_der1_pin,motores[6],90,70,100);
-Motor ceja_der2(ceja_der2_pin,motores[7],90,60,100);
-Motor ceja_izq1(ceja_izq1_pin,motores[8],90,70,100);
-Motor ceja_izq2(ceja_izq2_pin,motores[9],90,80,120);
-
-Ojos ojos(iris_izq,iris_der,parpado_izq,parpado_der);
-Cuello cuello(cuello_izq,cuello_der);
-
-
-ros::NodeHandle nh;
+#define cuello_abajo_pin 13
 
 class PID{
   private:
@@ -268,10 +53,10 @@ class PID{
       error_acum = 0;
     }
 
-    int update(int reference, int measure){
-      int error_actual = reference - measure;
+    float update(float reference, float measure){
+      float error_actual = reference - measure;
 
-      int control = kp*error_actual + ki*error_acum + kd*error_ant;
+      float control = kp*error_actual + ki*error_acum + kd*error_ant;
 
       error_ant = error_actual;
       error_acum+= error_actual;
@@ -280,70 +65,153 @@ class PID{
     }
 };
 
-PID controlador_mirada(0.5,0,0);
+Servo motores[cant_motores];
+
+Motor parpado_der(parpado_der_pin, &motores[0], 90, 18, 90);
+Motor parpado_izq(parpado_izq_pin, &motores[1], 80, 80, 150);
+Motor iris_der(iris_der_pin, &motores[2], 90, 35, 145);
+Motor iris_izq(iris_izq_pin, &motores[3], 90, 35, 145);
+Motor cuello_der(cuello_der_pin, &motores[4], 90, 35, 145);
+Motor cuello_izq(cuello_izq_pin, &motores[5], 90, 35, 145);
+Motor ceja_der1(ceja_der1_pin, &motores[6], 90, 70, 100);
+Motor ceja_der2(ceja_der2_pin, &motores[7], 90, 60, 100);
+Motor ceja_izq1(ceja_izq1_pin, &motores[8], 90, 70, 100);
+Motor ceja_izq2(ceja_izq2_pin, &motores[9], 90, 80, 120);
+Motor cuello_abajo(cuello_abajo_pin,&motores[10],90,30,180);
+
+
+Ojos ojos(iris_izq,iris_der,parpado_izq,parpado_der);
+Cuello cuello(cuello_izq,cuello_der,cuello_abajo);
+Cejas cejas(ceja_izq1, ceja_izq2, ceja_der1, ceja_der2);
+
+Cara cara(&ojos, &cuello, &cejas);
+
+unsigned long ultimoPestaneo;
+unsigned long tiempoPestaneo;
+
 
 std_msgs::Int16 int16_msg;
-ros::Publisher pub("final_degree",&int16_msg);
+ros::Publisher pub_final("degree/final",&int16_msg);
+ros::Publisher pub_desired("degree/desired",&int16_msg);
 
-void callback(const face_detector::ArrayI0.nt& msg){
-  int* pos = ojos.getPosActuales();
-  int* lim = ojos.getLimIris();
+PID controlador_mirada(1,0.5,0.5);
+PID controlador_cuello(1.2,0.5,0.5);
+PID controlador_cuello_abajo(1,0,0);
 
+bool looking_left = false;
+bool looking_right = false;
+
+void callback(const face_detector::ArrayInt& msg){
+
+  float* pos_iris = cara.getPosIrisActuales();
+  float* pos_cuello = cara.getPosCuelloActuales();
+  float* posNeutraCuello = cara.getNeutralPositionCuello();
+
+  float* lim_iris = cara.getLimIris();
+  float* lim_cuello = cara.getLimCuello();
+  
   int x = msg.data[0];
   int y = msg.data[1];
 
-  int degree_desired = map(x,1,100,lim[0],lim[1]);
+  int degree_desired_iris = map(x,1,100,lim_iris[0],lim_iris[1]);
+  int degree_desired_cuello = map(y,1,100,lim_cuello[1],lim_cuello[0]);
+  int degree_desired_cuello_abajo = 90;
 
-  int final_degree = controlador_mirada.update(degree_desired,pos[0]);
+  float final_degree_cuello_abajo = 0;
 
-  Serial.println(final_degree);
+  if(x >= 80){
+    if(!looking_right){
+      degree_desired_cuello_abajo = map(x,80,90,posNeutraCuello[2],lim_cuello[2]);
+      // final_degree_cuello_abajo = controlador_cuello_abajo.update(degree_desired_cuello_abajo,pos_cuello[2]);
+      cara.turn_neck(degree_desired_cuello_abajo);
+      looking_right = true;
+    }
+    if(looking_left){
+      looking_right = false;
+    }
+  }
+  else if(x <= 20){
+    if(!looking_left){
+      degree_desired_cuello_abajo = map(x,0,20,lim_cuello[3],posNeutraCuello[2]);
+      // final_degree_cuello_abajo = controlador_cuello_abajo.update(degree_desired_cuello_abajo,pos_cuello[2]);
+      cara.turn_neck(degree_desired_cuello_abajo);
+      looking_left = true;
+    }
+    if(looking_right){
+      looking_left = false;
+    }
+  }
 
-  cuello.look_down();
-  delay(1000);
-  cuello.look_up();
-  delay(1000);
 
-  std_msgs::Int16 msg2;
-  msg2.data = final_degree;
-  pub.publish(&msg2);
+  float final_degree_iris = controlador_mirada.update(degree_desired_iris,pos_iris[0]);
+  float final_degree_cuello = controlador_cuello.update(degree_desired_cuello,pos_cuello[0]);
+
+  if (degree_desired_cuello > lim_cuello[0] && degree_desired_cuello < lim_cuello[1]){
+    final_degree_cuello = controlador_cuello.update(degree_desired_cuello,pos_cuello[0]);
+    cara.raise_neck(final_degree_cuello);
+  }
+
+  cara.look_to(pos_iris[0]+final_degree_iris);
   
+  cara.moveUntilEnd(0.03);
+
+  // std_msgs::Int16 msg2;
+  
+  // msg2.data = pos_cuello[2];
+  // pub_desired.publish(&msg2);
+
+  // msg2.data = final_degree_cuello_abajo;
+  // pub_final.publish(&msg2);
+
+  // msg2.data = final_degree_cuello_abajo;
+  // pub_desired.publish(&msg2);
 }
 
+// void callback_eyebrows(const face_detector::ArrayEyebrows msg){
+//   ArrayPairs* eyebrow_left = msg.eyebrows[0].pairs;
+//   ArrayPairs* eyebrow_right = msg.eyebrows[1].pairs;
+
+//   int eyebrow_left_desired = eyebrow_left[4].data;
+//   int eyebrow_right_desired = eyebrow_right[0].data;
+// }
 
 ros::Subscriber<face_detector::ArrayInt> sub("/face_detector/rectangle", &callback);
-
-
-
+//ros::Subscriber<face_detector::ArrayEyebrows> sub_eyebrows("/face_detector/eyebrows",&callback_eyebrows);
 
 void setup() {
   Serial.begin(57600);
   nh.initNode();
-  nh.advertise(pub);
+  nh.advertise(pub_final);
+  nh.advertise(pub_desired);
+
+  nh.subscribe(sub);
+  //nh.subscribe(sub_eyebrows);  
   
-  
-  for(int i = 0;i<cant_motores;i++){
-    motores[i].attach(i+PRIMER_MOTOR);
+  for (int i = 0; i < cant_motores; i++) {
+    motores[i].attach(i + PRIMER_MOTOR);
     delay(1000);
   }
-  parpado_der.moveToDegree(int(90));
-  parpado_izq.moveToDegree(int(80));
-  delay(100);
-  //pestania_der.moveToDegree(int(100));
-  //pestania_izq.moveToDegree(int(70));
-  // put your setup code here, to run once:
+
+  cara.reset_motors();
+  Serial.println("MOTORES RESETEADOS");
+
+  ultimoPestaneo = millis();
+  tiempoPestaneo = random(2,8)*1000;
 
 }
 
 void loop() {
-  /*for(int i = -30;i<=10;i+=1){
-    ceja_izq2.moveToDegree(90-i);
-    ceja_der2.moveToDegree(90+i);
-    Serial.print(int(90-i));
-    Serial.print(' ');
-    Serial.println(int(90+i));
-    delay(100);
-  }*/
+  //pestañeo cada random segundos entre 2 y 8 segundos
+  //get random number between 2 and 8
   
+  if (millis() - ultimoPestaneo > tiempoPestaneo) {
+    cara.close_eyes();
+    delay(50);
+    cara.open_eyes();
+    ultimoPestaneo = millis();
+    tiempoPestaneo = random(8,16)*1000;
+  }
+
   nh.spinOnce();
-  delay(1000);
+  delay(1);
 }

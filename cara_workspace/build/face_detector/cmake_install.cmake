@@ -38,7 +38,11 @@ if(NOT DEFINED CMAKE_CROSSCOMPILING)
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/face_detector/msg" TYPE FILE FILES "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayInt.msg")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/face_detector/msg" TYPE FILE FILES
+    "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayInt.msg"
+    "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayPair.msg"
+    "/home/joel/fing/cara/cara_workspace/src/face_detector/msg/ArrayEyebrows.msg"
+    )
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
